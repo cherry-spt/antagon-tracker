@@ -1125,6 +1125,90 @@
     }
 
     /* ==========================================================================
+       SCENE 4 — новые "сущности" (ОБСИДИАНОВЫЙ ЧЕРТЁЖ)
+       ========================================================================== */
+    .s-nightmare-wrap {
+      position: absolute;
+      width: min(92%, 780px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      transform: scale(0.95) translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.7s var(--ease-out), transform 0.78s var(--ease-out);
+    }
+
+    .s-nightmare-wrap.revealed {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    .nightmare-header {
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .nightmare-title {
+      color: #ff982b !important;
+      text-shadow: 0 0 28px rgba(255, 152, 43, 0.45);
+    }
+
+    .nightmare-viewport {
+      position: relative;
+      width: min(100%, 580px, calc(46vh * 1.45));
+      aspect-ratio: 16 / 10;
+      background: #000000;
+      border: 1px solid rgba(255, 194, 111, 0.2);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.95), inset 0 0 46px rgba(255, 194, 111, 0.05);
+    }
+
+    .nightmare-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .nightmare-scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 4%, rgba(255, 194, 111, 0.72) 50%, transparent 96%);
+      box-shadow: 0 0 18px rgba(255, 194, 111, 0.55);
+      pointer-events: none;
+      animation: mapScan 5.6s linear infinite;
+    }
+
+    .bell-pulse-ring {
+      transform-origin: 620px 301px;
+      animation: bellResonance 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    @keyframes bellResonance {
+      0% { transform: scale(0.2); opacity: 0.65; }
+      60% { opacity: 0.2; }
+      100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    .eye-pulse-glow {
+      transform-origin: 248px 215px;
+      animation: eyeBreathe 3.2s ease-in-out infinite;
+    }
+
+    @keyframes eyeBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+
+    /* ==========================================================================
        SCENE 5 — ЧТО ВАС СКОРО ЖДЁТ (2x2 GRID + 60% SERVER READINESS)
        ========================================================================== */
     .s5-wrap {
@@ -2134,46 +2218,606 @@
       </div>
     </section>
 
-    <!-- SCENE 4: МЕДИА (44%) -->
+    <!-- SCENE 4: новые "сущности" (ОБСИДИАНОВЫЙ ЧЕРТЁЖ) -->
     <section id="scene-4" class="scene" data-scene="4">
-      <div class="metric-container">
-        <div class="mask-clip">
-          <span id="s4-kicker" class="scene-kicker mono mask-inner">МЕДИА</span>
-        </div>
-        <div class="mask-clip">
-          <div id="s4-title" class="media-heading-row mask-inner">
-            <h2 class="scene-h2">Медиа</h2>
-            <span class="media-live-dot"></span>
+      <div id="s4-nightmare" class="s-nightmare-wrap">
+        <div class="nightmare-header">
+          <div class="mask-clip">
+            <span id="s4-kicker" class="scene-kicker mono mask-inner">СУЩНОСТЬ ГЛУБИН // ANTAGON: SAPNIS</span>
           </div>
-        </div>
-        <div class="mask-clip">
-          <p id="s4-sub" class="scene-sub mask-inner">Сдвинулись с мёртвой точки.</p>
+          <div class="mask-clip">
+            <h2 id="s4-title" class="scene-h2 nightmare-title mask-inner">
+              НОВЫЕ "СУЩНОСТИ"
+            </h2>
+          </div>
+          <div class="mask-clip">
+            <p id="s4-sub" class="scene-sub mask-inner">
+              Древний колокол глубин. нечто, оплетающее забытую святыню.
+            </p>
+          </div>
         </div>
 
-        <div id="s4-prog" class="progress-block">
-          <div class="progress-meta">
-            <span class="progress-label mono">
-              Прогресс:<span id="s4-counter" class="progress-number">0%</span>
-            </span>
-            <span class="progress-ratio mono">44 / 100</span>
+        <div id="s4-viewport" class="nightmare-viewport">
+          <svg class="nightmare-svg" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Обсидиановый чертёж: сущность с одним глазом и тремя щупальцами у колокола">
+            <defs>
+              <!-- Ambient deep-space cartographic spotlight -->
+              <radialGradient id="nightmare-bg-glow" cx="60%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#ffc26f" stop-opacity="0.1" />
+                <stop offset="45%" stop-color="#3a1c52" stop-opacity="0.04" />
+                <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+              </radialGradient>
+
+              <!-- Base Obsidian Terrain Fill -->
+              <linearGradient id="obsidian-base" x1="12%" y1="10%" x2="88%" y2="90%">
+                <stop offset="0%" stop-color="#242129" />
+                <stop offset="38%" stop-color="#16141b" />
+                <stop offset="78%" stop-color="#0e0d13" />
+                <stop offset="100%" stop-color="#070609" />
+              </linearGradient>
+
+              <!-- Golden Bell Metallic Gradient -->
+              <linearGradient id="bell-gold" x1="15%" y1="0%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#fff2b3" />
+                <stop offset="25%" stop-color="#ffc26f" />
+                <stop offset="68%" stop-color="#c98224" />
+                <stop offset="100%" stop-color="#5a340a" />
+              </linearGradient>
+
+              <!-- Shaded Shrine Timber Gradient -->
+              <linearGradient id="timber-base" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#1b1a22" />
+                <stop offset="50%" stop-color="#26242f" />
+                <stop offset="100%" stop-color="#141318" />
+              </linearGradient>
+
+              <!-- Tactile Diagonal Hatch Texture -->
+              <pattern id="obsidian-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,194,111,0.07)" stroke-width="0.85" />
+              </pattern>
+
+              <!-- Eye Radiant Amber Glow -->
+              <radialGradient id="eye-amber-core" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="28%" stop-color="#fff5a6" />
+                <stop offset="65%" stop-color="#ffb833" />
+                <stop offset="90%" stop-color="#ff7b00" />
+                <stop offset="100%" stop-color="#b34700" />
+              </radialGradient>
+
+              <radialGradient id="eye-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffc26f" stop-opacity="0.8" />
+                <stop offset="45%" stop-color="#ff8c00" stop-opacity="0.25" />
+                <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+              </radialGradient>
+
+              <!-- Lantern Glow Core -->
+              <radialGradient id="lantern-core" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="35%" stop-color="#ffe885" />
+                <stop offset="75%" stop-color="#ff9900" />
+                <stop offset="100%" stop-color="#ff6600" />
+              </radialGradient>
+
+              <!-- Luminous Outer Bloom Filter -->
+              <filter id="creature-glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="0" stdDeviation="5.5" flood-color="#ffc26f" flood-opacity="0.32" />
+              </filter>
+            </defs>
+
+            <!-- AMOLED Pure Black Base + Ambient Spotlight -->
+            <rect width="800" height="520" fill="#000000" />
+            <rect width="800" height="520" fill="url(#nightmare-bg-glow)" />
+
+            <!-- Subterranean Cartographic Grid -->
+            <g stroke="rgba(255,255,255,0.028)" stroke-width="1">
+              <line x1="200" y1="0" x2="200" y2="520" stroke-dasharray="3 6" />
+              <line x1="400" y1="0" x2="400" y2="520" stroke-dasharray="3 6" />
+              <line x1="600" y1="0" x2="600" y2="520" stroke-dasharray="3 6" />
+              <line x1="0" y1="130" x2="800" y2="130" stroke-dasharray="3 6" />
+              <line x1="0" y1="260" x2="800" y2="260" stroke-dasharray="3 6" />
+              <line x1="0" y1="390" x2="800" y2="390" stroke-dasharray="3 6" />
+            </g>
+
+            <!-- Distant Cavern Arch Ceiling Lines -->
+            <g fill="none" stroke="rgba(255,255,255,0.038)" stroke-width="0.9" stroke-dasharray="2 4">
+              <path d="M 60,180 C 120,70 300,24 450,22 C 600,20 720,65 760,160" />
+              <path d="M 120,210 C 180,110 320,60 460,58 C 600,56 680,100 720,180" />
+            </g>
+
+            <!-- Subterranean Stone Floor -->
+            <g>
+              <polygon points="0,410 800,410 800,520 0,520" fill="#050507" />
+              <line x1="0" y1="410" x2="800" y2="410" stroke="rgba(255,194,111,0.18)" stroke-width="1" />
+              <!-- Perspective floor tile joints -->
+              <line x1="0" y1="445" x2="800" y2="445" stroke="rgba(255,255,255,0.03)" stroke-width="0.9" />
+              <line x1="0" y1="485" x2="800" y2="485" stroke="rgba(255,255,255,0.024)" stroke-width="0.9" />
+              <line x1="140" y1="410" x2="90" y2="520" stroke="rgba(255,255,255,0.025)" stroke-width="0.9" />
+              <line x1="320" y1="410" x2="280" y2="520" stroke="rgba(255,255,255,0.025)" stroke-width="0.9" />
+              <line x1="490" y1="410" x2="480" y2="520" stroke="rgba(255,255,255,0.025)" stroke-width="0.9" />
+              <line x1="680" y1="410" x2="710" y2="520" stroke="rgba(255,255,255,0.025)" stroke-width="0.9" />
+            </g>
+
+            <!-- Scattered Arrows Stuck into the Stone Floor (from the image) -->
+            <g stroke-linecap="round">
+              <!-- Arrow 1 -->
+              <line x1="395" y1="458" x2="380" y2="426" stroke="#ffc26f" stroke-width="1.6" />
+              <polygon points="380,426 384,432 376,430" fill="#ffc26f" />
+              <line x1="393" y1="454" x2="397" y2="462" stroke="rgba(255,255,255,0.5)" stroke-width="1.1" />
+              <!-- Arrow 2 -->
+              <line x1="442" y1="478" x2="430" y2="448" stroke="rgba(255,255,255,0.4)" stroke-width="1.4" />
+              <polygon points="430,448 434,453 427,452" fill="rgba(255,255,255,0.4)" />
+              <!-- Arrow 3 -->
+              <line x1="492" y1="452" x2="482" y2="424" stroke="#ffc26f" stroke-width="1.5" />
+              <polygon points="482,424 486,430 479,428" fill="#ffc26f" />
+              <!-- Arrow 4 -->
+              <line x1="324" y1="468" x2="310" y2="438" stroke="rgba(255,255,255,0.35)" stroke-width="1.4" />
+              <!-- Arrow 5 -->
+              <line x1="222" y1="472" x2="208" y2="446" stroke="#ffc26f" stroke-width="1.5" />
+              <!-- Arrow 6 -->
+              <line x1="514" y1="486" x2="502" y2="456" stroke="rgba(255,255,255,0.4)" stroke-width="1.4" />
+            </g>
+
+            <!-- Distant Shadows of Hunters / Adventurers on Lower-Left -->
+            <g fill="#0b0a10" stroke="rgba(255,194,111,0.35)" stroke-width="0.9" opacity="0.85">
+              <!-- Archer -->
+              <path d="M 92,410 L 98,395 L 94,374 L 100,366 L 98,360 L 92,360 L 90,366 L 90,378 L 84,396 Z" />
+              <!-- Drawn Bow -->
+              <path d="M 100,362 C 114,374 114,394 100,404" fill="none" stroke="#ffc26f" stroke-width="1.2" />
+              <line x1="100" y1="362" x2="100" y2="404" stroke="rgba(255,255,255,0.4)" stroke-width="0.8" />
+              <!-- Shield Bearer -->
+              <path d="M 142,424 L 148,410 L 145,392 L 152,382 L 148,376 L 142,376 L 138,382 L 138,412 Z" />
+              <!-- Kite Shield -->
+              <polygon points="152,384 163,388 163,410 152,422 148,410" fill="#14131a" stroke="#ffc26f" stroke-width="1" />
+            </g>
+
+            <!-- ================================================================
+                 THE BELL SHRINE (Right Platform + Wooden Arch + Hanging Bell)
+                 ================================================================ -->
+            <g id="shrine-structure">
+              <!-- Raised Stone Dais (Two-tiered platform) -->
+              <polygon points="510,432 730,432 720,448 500,448" fill="#07070a" stroke="rgba(255,194,111,0.18)" stroke-width="1" />
+              <polygon points="522,412 718,412 712,432 516,432" fill="#0d0d12" stroke="rgba(255,194,111,0.26)" stroke-width="1" />
+
+              <!-- Left Wooden Post (Rear portion behind tentacle coil) -->
+              <rect x="548" y="192" width="24" height="220" fill="url(#timber-base)" stroke="rgba(255,194,111,0.28)" stroke-width="1.1" rx="1" />
+              <line x1="556" y1="192" x2="556" y2="412" stroke="rgba(255,255,255,0.06)" stroke-width="0.8" />
+              <line x1="564" y1="192" x2="564" y2="412" stroke="rgba(0,0,0,0.5)" stroke-width="1" />
+
+              <!-- Right Wooden Post -->
+              <rect x="668" y="192" width="24" height="220" fill="url(#timber-base)" stroke="rgba(255,194,111,0.28)" stroke-width="1.1" rx="1" />
+              <line x1="676" y1="192" x2="676" y2="412" stroke="rgba(255,255,255,0.06)" stroke-width="0.8" />
+              <line x1="684" y1="192" x2="684" y2="412" stroke="rgba(0,0,0,0.5)" stroke-width="1" />
+
+              <!-- Diagonal Timber Braces -->
+              <polygon points="572,204 594,204 572,226" fill="#141318" stroke="rgba(255,194,111,0.3)" stroke-width="1" />
+              <polygon points="668,204 646,204 668,226" fill="#141318" stroke="rgba(255,194,111,0.3)" stroke-width="1" />
+
+              <!-- Top Lintel Timber Beam -->
+              <rect x="536" y="178" width="168" height="24" rx="2" fill="url(#timber-base)" stroke="rgba(255,194,111,0.38)" stroke-width="1.2" />
+              <line x1="540" y1="184" x2="700" y2="184" stroke="rgba(255,255,255,0.08)" stroke-width="0.8" />
+
+              <!-- Gabled Pediment Roof -->
+              <polygon points="526,178 620,135 714,178 704,188 620,148 536,188" fill="#14131a" stroke="rgba(255,194,111,0.4)" stroke-width="1.2" />
+
+              <!-- Glowing Lantern atop Shrine -->
+              <g>
+                <circle cx="620" cy="112" r="32" fill="url(#lantern-core)" opacity="0.22" />
+                <rect x="614" y="125" width="12" height="11" fill="#1b1a22" stroke="rgba(255,194,111,0.5)" stroke-width="1" />
+                <rect x="608" y="96" width="24" height="30" rx="3" fill="#08080a" stroke="#ffc26f" stroke-width="1.4" />
+                <rect x="612" y="100" width="16" height="22" rx="2" fill="url(#lantern-core)" filter="url(#creature-glow)" />
+              </g>
+
+              <!-- Golden Bell Suspension Mounting -->
+              <path d="M 606,202 L 634,202 L 630,220 L 610,220 Z" fill="#1a1921" stroke="rgba(255,194,111,0.5)" stroke-width="1.1" />
+              <rect x="616" y="216" width="8" height="12" rx="2" fill="#141318" stroke="#ffc26f" stroke-width="1.2" />
+
+              <!-- Resonant Soundwave Rings radiating from the Bell -->
+              <circle class="bell-pulse-ring" cx="620" cy="301" r="55" fill="none" stroke="rgba(255,194,111,0.35)" stroke-width="1" stroke-dasharray="3 6" />
+              <circle class="bell-pulse-ring" cx="620" cy="301" r="95" fill="none" stroke="rgba(255,194,111,0.2)" stroke-width="0.9" stroke-dasharray="4 8" style="animation-delay: 1.6s;" />
+              <circle class="bell-pulse-ring" cx="620" cy="301" r="145" fill="none" stroke="rgba(255,194,111,0.12)" stroke-width="0.8" stroke-dasharray="4 10" style="animation-delay: 3.2s;" />
+
+              <!-- The Ancient Golden Bell -->
+              <g filter="url(#creature-glow)">
+                <!-- Bell Crown Dome -->
+                <path d="M 602,228 C 602,218 638,218 638,228 L 638,235 L 602,235 Z" fill="url(#bell-gold)" stroke="#ffc26f" stroke-width="1.2" />
+                <!-- Bell Body Waist Flaring Down -->
+                <path d="M 602,235 C 602,258 588,284 578,300 C 600,309 640,309 662,300 C 652,284 638,258 638,235 Z" fill="url(#bell-gold)" stroke="#ffc26f" stroke-width="1.4" />
+                <!-- Stepped Topographic Metallic Plateaus on Bell -->
+                <path d="M 598,250 C 608,257 632,257 642,250" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="0.9" />
+                <path d="M 590,272 C 606,280 634,280 650,272" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="0.9" />
+                <path d="M 584,290 C 602,300 638,300 656,290" fill="none" stroke="rgba(255,194,111,0.6)" stroke-width="1" />
+                <!-- Bell Sound Mouth Rim -->
+                <ellipse cx="620" cy="301" rx="42" ry="8" fill="#141108" stroke="#ffc26f" stroke-width="2" />
+                <!-- Hanging Clapper -->
+                <line x1="620" y1="288" x2="620" y2="315" stroke="#ffc26f" stroke-width="3" stroke-linecap="round" />
+                <circle cx="620" cy="316" r="5.5" fill="#ffd17c" stroke="#ff8c00" stroke-width="1.1" />
+              </g>
+            </g>
+
+            <!-- ================================================================
+                 THE MONSTER: OBSIDIAN DRAWING (1 EYE, 3 TENTACLES)
+                 ================================================================ -->
+            <g id="obsidian-entity">
+              <!-- Outer Echo Bathymetric Contours -->
+              <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+                <!-- Tentacle 1 outer echo -->
+                <path d="M 195,145 C 170,105 135,62 105,48 C 65,72 52,118 72,155 C 80,170 95,172 100,160" stroke="rgba(255,194,111,0.08)" stroke-width="16" />
+                <!-- Tentacle 2 outer echo -->
+                <path d="M 240,325 C 220,380 205,420 205,438 C 215,455 260,455 330,430" stroke="rgba(255,194,111,0.08)" stroke-width="16" />
+                <!-- Tentacle 3 outer echo toward bell -->
+                <path d="M 345,255 C 400,275 450,320 480,360 C 510,400 560,390 600,380" stroke="rgba(255,194,111,0.08)" stroke-width="16" />
+              </g>
+
+              <!-- ------------------------------------------------------------
+                   TENTACLE 1 (Upper Left: Sweeps High into Cavern Ceiling)
+                   ------------------------------------------------------------ -->
+              <g filter="url(#creature-glow)">
+                <!-- Main Path Tentacle 1 -->
+                <path d="
+                  M 195,145
+                  C 175,110 148,68 112,48
+                  C 85,35 62,55 52,90
+                  C 42,125 58,155 76,168
+                  C 88,176 96,166 94,154
+                  C 86,140 76,126 78,102
+                  C 82,78 98,64 122,74
+                  C 148,86 172,122 188,158 Z
+                " fill="url(#obsidian-base)" />
+                <path d="
+                  M 195,145
+                  C 175,110 148,68 112,48
+                  C 85,35 62,55 52,90
+                  C 42,125 58,155 76,168
+                  C 88,176 96,166 94,154
+                  C 86,140 76,126 78,102
+                  C 82,78 98,64 122,74
+                  C 148,86 172,122 188,158 Z
+                " fill="url(#obsidian-hatch)" />
+                <path d="
+                  M 195,145
+                  C 175,110 148,68 112,48
+                  C 85,35 62,55 52,90
+                  C 42,125 58,155 76,168
+                  C 88,176 96,166 94,154
+                  C 86,140 76,126 78,102
+                  C 82,78 98,64 122,74
+                  C 148,86 172,122 188,158 Z
+                " fill="none" stroke="rgba(255,194,111,0.65)" stroke-width="1.5" stroke-linejoin="round" />
+
+                <!-- Transverse Obsidian Ridge Bands along Tentacle 1 -->
+                <path d="M 166,112 C 154,104 144,112 148,124" fill="none" stroke="rgba(255,194,111,0.32)" stroke-width="0.9" />
+                <path d="M 138,82 C 128,74 116,84 120,95" fill="none" stroke="rgba(255,194,111,0.32)" stroke-width="0.9" />
+                <path d="M 104,60 C 94,56 86,66 92,76" fill="none" stroke="rgba(255,194,111,0.32)" stroke-width="0.9" />
+                <path d="M 72,78 C 64,80 62,94 70,102" fill="none" stroke="rgba(255,194,111,0.32)" stroke-width="0.9" />
+                <path d="M 64,120 C 60,128 66,138 74,140" fill="none" stroke="rgba(255,194,111,0.32)" stroke-width="0.9" />
+              </g>
+
+              <!-- ------------------------------------------------------------
+                   TENTACLE 2 (Lower Left: Floor Trunk Anchor)
+                   ------------------------------------------------------------ -->
+              <g filter="url(#creature-glow)">
+                <path d="
+                  M 235,315
+                  C 215,355 198,395 198,425
+                  C 198,442 215,448 240,446
+                  C 275,444 315,438 335,422
+                  C 342,416 338,406 328,408
+                  C 298,416 265,424 238,422
+                  C 226,420 220,405 228,382
+                  C 238,355 252,330 262,312 Z
+                " fill="url(#obsidian-base)" />
+                <path d="
+                  M 235,315
+                  C 215,355 198,395 198,425
+                  C 198,442 215,448 240,446
+                  C 275,444 315,438 335,422
+                  C 342,416 338,406 328,408
+                  C 298,416 265,424 238,422
+                  C 226,420 220,405 228,382
+                  C 238,355 252,330 262,312 Z
+                " fill="url(#obsidian-hatch)" />
+                <path d="
+                  M 235,315
+                  C 215,355 198,395 198,425
+                  C 198,442 215,448 240,446
+                  C 275,444 315,438 335,422
+                  C 342,416 338,406 328,408
+                  C 298,416 265,424 238,422
+                  C 226,420 220,405 228,382
+                  C 238,355 252,330 262,312 Z
+                " fill="none" stroke="rgba(255,194,111,0.65)" stroke-width="1.5" stroke-linejoin="round" />
+
+                <!-- Stepped Elevation Ribs on Tentacle 2 -->
+                <path d="M 216,365 C 230,366 242,374 246,386" fill="none" stroke="rgba(255,194,111,0.3)" stroke-width="0.9" />
+                <path d="M 205,402 C 218,405 230,412 236,424" fill="none" stroke="rgba(255,194,111,0.3)" stroke-width="0.9" />
+                <path d="M 242,434 C 260,430 282,426 304,418" fill="none" stroke="rgba(255,194,111,0.26)" stroke-width="0.9" />
+              </g>
+
+              <!-- ------------------------------------------------------------
+                   MAIN OBSIDIAN BODY (Crown Spines, Torso, Facets)
+                   ------------------------------------------------------------ -->
+              <g filter="url(#creature-glow)">
+                <!-- Back Obsidian Spines / Horn Shards -->
+                <polygon points="185,142 165,95 198,126" fill="#15141b" stroke="rgba(255,194,111,0.55)" stroke-width="1.1" />
+                <polygon points="210,124 198,72 232,108" fill="#1b1922" stroke="rgba(255,194,111,0.6)" stroke-width="1.1" />
+                <polygon points="242,108 248,56 268,104" fill="#22202a" stroke="rgba(255,194,111,0.65)" stroke-width="1.2" />
+                <polygon points="274,106 292,66 298,110" fill="#1c1a24" stroke="rgba(255,194,111,0.55)" stroke-width="1.1" />
+                <polygon points="166,168 136,144 176,182" fill="#131218" stroke="rgba(255,194,111,0.48)" stroke-width="1" />
+
+                <!-- Central Body Silhouette -->
+                <path id="monster-body-silhouette" d="
+                  M 235,102
+                  C 260,100 285,108 304,124
+                  C 328,144 345,178 356,212
+                  C 368,245 372,282 355,315
+                  C 342,338 322,356 296,364
+                  C 272,370 250,358 238,338
+                  C 226,318 225,294 218,272
+                  C 210,248 194,226 186,200
+                  C 178,172 188,145 204,126
+                  C 214,114 224,104 235,102 Z
+                " fill="url(#obsidian-base)" />
+                <use href="#monster-body-silhouette" fill="url(#obsidian-hatch)" />
+
+                <!-- Stepped Obsidian Topographic Plateaus on Torso -->
+                <!-- Plateau 1: Chest & Shoulder Elevation -->
+                <path d="
+                  M 252,126
+                  C 285,130 312,154 326,185
+                  C 338,214 342,246 328,274
+                  C 314,298 290,314 266,310
+                  C 245,306 235,282 232,256
+                  C 228,228 234,188 236,158
+                  C 238,140 244,128 252,126 Z
+                " fill="rgba(255,255,255,0.028)" stroke="rgba(255,194,111,0.22)" stroke-width="0.9" />
+
+                <!-- Plateau 2: Inner Core Armor Plate -->
+                <path d="
+                  M 270,154
+                  C 294,162 312,185 318,212
+                  C 324,238 316,264 298,280
+                  C 280,292 260,285 254,266
+                  C 248,244 252,216 256,188
+                  C 258,170 262,158 270,154 Z
+                " fill="rgba(0,0,0,0.36)" stroke="rgba(255,194,111,0.28)" stroke-width="0.85" />
+
+                <!-- Deep Obsidian Sculptural Crevasse Lines -->
+                <path d="M 236,152 C 248,185 250,224 246,260" fill="none" stroke="#000000" stroke-width="2.6" />
+                <path d="M 236,152 C 248,185 250,224 246,260" fill="none" stroke="rgba(255,194,111,0.32)" stroke-width="1.1" stroke-linecap="round" />
+
+                <path d="M 314,195 C 304,228 294,258 274,286" fill="none" stroke="#000000" stroke-width="2.2" />
+                <path d="M 314,195 C 304,228 294,258 274,286" fill="none" stroke="rgba(255,194,111,0.28)" stroke-width="1" stroke-linecap="round" />
+
+                <!-- Luminous Body Rim Outline -->
+                <use href="#monster-body-silhouette" fill="none" stroke="rgba(255,194,111,0.65)" stroke-width="1.6" stroke-linejoin="round" />
+              </g>
+
+              <!-- ------------------------------------------------------------
+                   THE SINGLE GLOWING EYE ("с одним глазом")
+                   ------------------------------------------------------------ -->
+              <g id="cyclopean-eye" transform="translate(248, 215)">
+                <!-- Ambient Eye Flare Glow -->
+                <circle class="eye-pulse-glow" cx="0" cy="0" r="34" fill="url(#eye-glow)" />
+
+                <!-- Sonar Sensory Vibration Detection Arcs -->
+                <path d="M 20,-18 A 26 26 0 0 1 20,18" fill="none" stroke="rgba(255,194,111,0.48)" stroke-width="1.1" stroke-dasharray="2 3" />
+                <path d="M 34,-26 A 42 42 0 0 1 34,26" fill="none" stroke="rgba(255,194,111,0.3)" stroke-width="0.9" stroke-dasharray="3 5" />
+                <path d="M 48,-34 A 58 58 0 0 1 48,34" fill="none" stroke="rgba(255,194,111,0.18)" stroke-width="0.8" stroke-dasharray="4 6" />
+
+                <!-- Outer Faceted Obsidian Eye Socket (matching Minecraft rhombus shape) -->
+                <polygon points="0,-24 32,0 0,24 -32,0" fill="#09080e" stroke="rgba(255,194,111,0.55)" stroke-width="1.3" />
+
+                <!-- Stepped Rhombus Plateau -->
+                <polygon points="0,-18 24,0 0,18 -24,0" fill="rgba(255,194,111,0.12)" stroke="rgba(255,194,111,0.7)" stroke-width="1" />
+
+                <!-- Blazing Amber/Gold Eye Core -->
+                <polygon class="eye-pulse-glow" points="0,-13 18,0 0,13 -18,0" fill="url(#eye-amber-core)" filter="url(#creature-glow)" />
+
+                <!-- Deep Obsidian Slit Pupil -->
+                <polygon points="0,-10 3,0 0,10 -3,0" fill="#000000" />
+                <!-- Pinpoint Specular Glint -->
+                <circle cx="-3" cy="-4" r="1.8" fill="#ffffff" />
+              </g>
+
+              <!-- ------------------------------------------------------------
+                   TENTACLE 3 (Wrapping Around the Bell Shrine — "вокруг которого эта сущность обживается")
+                   ------------------------------------------------------------ -->
+              <g id="tentacle-bell-coil" filter="url(#creature-glow)">
+                <!-- Segment A: Reaching from body across cavern floor -->
+                <path d="
+                  M 348,255
+                  C 388,272 432,305 464,342
+                  C 490,372 522,392 550,388
+                  C 542,406 508,405 480,390
+                  C 445,370 405,330 366,298
+                  C 352,286 344,272 348,255 Z
+                " fill="url(#obsidian-base)" />
+                <path d="
+                  M 348,255
+                  C 388,272 432,305 464,342
+                  C 490,372 522,392 550,388
+                  C 542,406 508,405 480,390
+                  C 445,370 405,330 366,298
+                  C 352,286 344,272 348,255 Z
+                " fill="url(#obsidian-hatch)" />
+                <path d="
+                  M 348,255
+                  C 388,272 432,305 464,342
+                  C 490,372 522,392 550,388
+                  C 542,406 508,405 480,390
+                  C 445,370 405,330 366,298
+                  C 352,286 344,272 348,255 Z
+                " fill="none" stroke="rgba(255,194,111,0.65)" stroke-width="1.5" stroke-linejoin="round" />
+
+                <!-- Segment B: Tight Coil Wrapped firmly in FRONT of the Left Wooden Post -->
+                <!-- Loops over the post at y=335 to y=375, physically binding the shrine -->
+                <path d="
+                  M 536,375
+                  C 538,342 554,328 584,332
+                  C 604,335 610,352 596,368
+                  C 578,388 554,395 536,375 Z
+                " fill="url(#obsidian-base)" />
+                <path d="
+                  M 536,375
+                  C 538,342 554,328 584,332
+                  C 604,335 610,352 596,368
+                  C 578,388 554,395 536,375 Z
+                " fill="url(#obsidian-hatch)" />
+                <path d="
+                  M 536,375
+                  C 538,342 554,328 584,332
+                  C 604,335 610,352 596,368
+                  C 578,388 554,395 536,375 Z
+                " fill="none" stroke="rgba(255,194,111,0.72)" stroke-width="1.5" stroke-linejoin="round" />
+
+                <!-- Transverse Gripping Rings on the Wood Coil -->
+                <path d="M 548,348 C 556,342 570,344 576,352" fill="none" stroke="rgba(255,194,111,0.4)" stroke-width="1" />
+                <path d="M 556,366 C 565,360 580,362 588,370" fill="none" stroke="rgba(255,194,111,0.4)" stroke-width="1" />
+
+                <!-- Segment C: Slithering Under the Bell onto the Dais & Curled Tip Claiming the Bell -->
+                <path d="
+                  M 588,358
+                  C 610,366 632,374 646,362
+                  C 656,352 654,338 642,336
+                  C 630,334 624,345 628,354
+                  C 618,360 605,355 588,346 Z
+                " fill="url(#obsidian-base)" />
+                <path d="
+                  M 588,358
+                  C 610,366 632,374 646,362
+                  C 656,352 654,338 642,336
+                  C 630,334 624,345 628,354
+                  C 618,360 605,355 588,346 Z
+                " fill="url(#obsidian-hatch)" />
+                <path d="
+                  M 588,358
+                  C 610,366 632,374 646,362
+                  C 656,352 654,338 642,336
+                  C 630,334 624,345 628,354
+                  C 618,360 605,355 588,346 Z
+                " fill="none" stroke="rgba(255,194,111,0.7)" stroke-width="1.4" stroke-linejoin="round" />
+              </g>
+            </g>
+
+            <!-- Minimalist Tactical Corner Brackets -->
+            <g stroke="rgba(255,194,111,0.34)" stroke-width="1.2" fill="none">
+              <path d="M 18,32 L 18,18 L 32,18" />
+              <path d="M 768,18 L 782,18 L 782,32" />
+              <path d="M 18,488 L 18,502 L 32,502" />
+              <path d="M 768,502 L 782,502 L 782,488" />
+            </g>
+
+            <!-- Tactical Reticle in Top Right -->
+            <g transform="translate(748, 48)" opacity="0.65">
+              <circle cx="0" cy="0" r="13" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="0.9" />
+              <line x1="-17" y1="0" x2="17" y2="0" stroke="rgba(255,194,111,0.4)" stroke-width="0.8" />
+              <line x1="0" y1="-17" x2="0" y2="17" stroke="rgba(255,194,111,0.4)" stroke-width="0.8" />
+              <text x="0" y="-19" text-anchor="middle" fill="#ffc26f" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="600">TARGET // 01</text>
+            </g>
+          </svg>
+
+          <!-- Animated Scanline -->
+          <div class="nightmare-scanline"></div>
+
+          <!-- Interactive Smooth Vector Crosses with "(???)" Tooltips -->
+          <button type="button" class="map-cross" style="left: 31%; top: 41.3%;" data-interactive="true" aria-label="Око бездны">
+            <svg class="map-cross-svg" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" stroke="#ffc26f" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span class="map-cross-tip mono">ОКО БЕЗДНЫ (???)</span>
+          </button>
+
+          <button type="button" class="map-cross" style="left: 77.5%; top: 58%;" data-interactive="true" aria-label="Древний колокол">
+            <svg class="map-cross-svg" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" stroke="#ffc26f" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span class="map-cross-tip mono">КОЛОКОЛ СВЯТЫНИ</span>
+          </button>
+
+          <button type="button" class="map-cross" style="left: 69%; top: 67%;" data-interactive="true" aria-label="Обживание колокола">
+            <svg class="map-cross-svg" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5" stroke="#ffc26f" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span class="map-cross-tip mono">ГНЕЗДОВИЩЕ (???)</span>
+          </button>
+
+          <!-- Coordinate Stamp -->
+          <div class="map-stamp mono">
+            <span class="accent">DEPTH: -67?.00</span> // SPECIMEN: UNKNOWN ARCHETYPE // ANTAGON
           </div>
-          <div class="bar-track">
-            <div id="s4-bar" class="bar-fill pulse-tip"></div>
+        </div>
+
+        <!-- Specs Strip -->
+        <div class="world-specs">
+          <div class="spec-box">
+            <span class="spec-label mono">Сущность</span>
+            <div class="spec-value mono accent"> (???) </div>
+            <span class="spec-sub mono">Глубинный склеп</span>
+          </div>
+
+          <div class="spec-box">
+            <span class="spec-label mono">Морфология</span>
+            <div class="spec-value" style="font-size: 14px;">нет данных • неизвестно</div>
+            <span class="spec-sub">неизвестно</span>
+          </div>
+
+          <div class="spec-box">
+            <span class="spec-label mono">Святыня</span>
+            <div class="spec-value" style="font-size: 14px;">Древний колокол</div>
+            <span class="spec-sub">Обитание сущности</span>
+          </div>
+
+          <div class="spec-box">
+            <span class="spec-label mono">Угроза</span>
+            <div class="feature-islands mono">
+              <span>Аномалия <span class="mystery">(???)</span></span>
+              <span>Глубина: -54 блока</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SCENE 5: ЧТО ВАС СКОРО ЖДЁТ (2x2 GRID + 60% ГОТОВНОСТЬ СЕРВЕРА) -->
+    <!-- SCENE 5: МЕДИА (44%) -->
     <section id="scene-5" class="scene" data-scene="5">
-      <div class="s5-wrap">
-        <div class="s5-header">
+      <div class="metric-container">
+        <div class="mask-clip">
+          <span id="s5-kicker" class="scene-kicker mono mask-inner">МЕДИА</span>
+        </div>
+        <div class="mask-clip">
+          <div id="s5-title" class="media-heading-row mask-inner">
+            <h2 class="scene-h2">Медиа</h2>
+            <span class="media-live-dot"></span>
+          </div>
+        </div>
+        <div class="mask-clip">
+          <p id="s5-sub" class="scene-sub mask-inner">Сдвинулись с мёртвой точки.</p>
+        </div>
+
+        <div id="s5-prog" class="progress-block">
+          <div class="progress-meta">
+            <span class="progress-label mono">
+              Прогресс:<span id="s5-counter" class="progress-number">0%</span>
+            </span>
+            <span class="progress-ratio mono">44 / 100</span>
+          </div>
+          <div class="bar-track">
+            <div id="s5-bar" class="bar-fill pulse-tip"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 6: ЧТО ВАС СКОРО ЖДЁТ (2x2 GRID + 60% ГОТОВНОСТЬ СЕРВЕРА) -->
+    <section id="scene-6" class="scene" data-scene="6">
+      <div class="s5-wrap s6-wrap">
+        <div class="s5-header s6-header">
           <div class="mask-clip">
-            <span id="s5-kicker" class="scene-kicker mono mask-inner">СКОРО</span>
+            <span id="s6-kicker" class="scene-kicker mono mask-inner">СКОРО</span>
           </div>
           <br />
           <div class="mask-clip">
-            <h2 id="s5-title" class="scene-h2 mask-inner" style="font-size: clamp(1.85rem, 4.2vw, 3rem);">
+            <h2 id="s6-title" class="scene-h2 mask-inner" style="font-size: clamp(1.85rem, 4.2vw, 3rem);">
               Что вас скоро ждёт
             </h2>
           </div>
@@ -2181,7 +2825,7 @@
 
         <div class="cards-grid">
           <!-- Card 1 -->
-          <article id="s5-c1" class="feature-card">
+          <article id="s6-c1" class="feature-card">
             <div class="card-top">
               <div class="card-icon">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -2199,7 +2843,7 @@
           </article>
 
           <!-- Card 2 -->
-          <article id="s5-c2" class="feature-card">
+          <article id="s6-c2" class="feature-card">
             <div class="card-top">
               <div class="card-icon">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -2217,7 +2861,7 @@
           </article>
 
           <!-- Card 3 -->
-          <article id="s5-c3" class="feature-card">
+          <article id="s6-c3" class="feature-card">
             <div class="card-top">
               <div class="card-icon">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -2235,7 +2879,7 @@
           </article>
 
           <!-- Card 4 -->
-          <article id="s5-c4" class="feature-card">
+          <article id="s6-c4" class="feature-card">
             <div class="card-top">
               <div class="card-icon amber">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -2260,88 +2904,88 @@
         </div>
 
         <!-- Server Readiness Bar (60%) -->
-        <div id="s5-fill-card" class="server-fill-card">
+        <div id="s6-fill-card" class="server-fill-card">
           <div class="server-fill-head mono">
             <span class="server-fill-title">Готовность сервера</span>
-            <span id="s5-fill-counter" class="server-fill-pct">0%</span>
+            <span id="s6-fill-counter" class="server-fill-pct">0%</span>
           </div>
           <div class="bar-track">
-            <div id="s5-fill-bar" class="bar-fill"></div>
+            <div id="s6-fill-bar" class="bar-fill"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SCENE 6: СВОДКА ГОТОВНОСТИ -->
-    <section id="scene-6" class="scene" data-scene="6">
-      <div class="s6-wrap">
-        <div class="s6-header">
+    <!-- SCENE 7: СВОДКА ГОТОВНОСТИ -->
+    <section id="scene-7" class="scene" data-scene="7">
+      <div class="s6-wrap s7-wrap">
+        <div class="s6-header s7-header">
           <div class="mask-clip">
-            <span id="s6-kicker" class="scene-kicker mono mask-inner">СВОДКА ГОТОВНОСТИ</span>
+            <span id="s7-kicker" class="scene-kicker mono mask-inner">СВОДКА ГОТОВНОСТИ</span>
           </div>
           <br />
           <div class="mask-clip">
-            <h2 id="s6-title" class="scene-h2 mask-inner" style="font-size: clamp(1.9rem, 4.4vw, 3.1rem);">
+            <h2 id="s7-title" class="scene-h2 mask-inner" style="font-size: clamp(1.9rem, 4.4vw, 3.1rem);">
               Antagon: <span class="accent">Reborn</span>
             </h2>
           </div>
         </div>
 
         <div class="rings-grid">
-          <div id="s6-card-1" class="ring-card" data-interactive="true" data-jump="2">
+          <div id="s7-card-1" class="ring-card" data-interactive="true" data-jump="2">
             <div class="ring-box">
               <svg class="ring-svg" viewBox="0 0 100 100">
                 <circle class="ring-bg" cx="50" cy="50" r="45"></circle>
-                <circle id="s6-ring-1" class="ring-fg" cx="50" cy="50" r="45"></circle>
+                <circle id="s7-ring-1" class="ring-fg" cx="50" cy="50" r="45"></circle>
               </svg>
-              <span id="s6-val-1" class="ring-val mono">0%</span>
+              <span id="s7-val-1" class="ring-val mono">0%</span>
             </div>
             <h3 class="ring-title">Мир</h3>
             <p class="ring-sub mono">5.5k диаметр</p>
           </div>
 
-          <div id="s6-card-2" class="ring-card" data-interactive="true" data-jump="3">
+          <div id="s7-card-2" class="ring-card" data-interactive="true" data-jump="3">
             <div class="ring-box">
               <svg class="ring-svg" viewBox="0 0 100 100">
                 <circle class="ring-bg" cx="50" cy="50" r="45"></circle>
-                <circle id="s6-ring-2" class="ring-fg white" cx="50" cy="50" r="45"></circle>
+                <circle id="s7-ring-2" class="ring-fg white" cx="50" cy="50" r="45"></circle>
               </svg>
-              <span id="s6-val-2" class="ring-val white mono">0%</span>
+              <span id="s7-val-2" class="ring-val white mono">0%</span>
             </div>
             <h3 class="ring-title">Кастомный контент</h3>
             <p class="ring-sub mono">Новые баги и системы</p>
           </div>
 
-          <div id="s6-card-3" class="ring-card" data-interactive="true" data-jump="4">
+          <div id="s7-card-3" class="ring-card" data-interactive="true" data-jump="5">
             <div class="ring-box">
               <svg class="ring-svg" viewBox="0 0 100 100">
                 <circle class="ring-bg" cx="50" cy="50" r="45"></circle>
-                <circle id="s6-ring-3" class="ring-fg" cx="50" cy="50" r="45"></circle>
+                <circle id="s7-ring-3" class="ring-fg" cx="50" cy="50" r="45"></circle>
               </svg>
-              <span id="s6-val-3" class="ring-val mono">0%</span>
+              <span id="s7-val-3" class="ring-val mono">0%</span>
             </div>
             <h3 class="ring-title">Медиа</h3>
             <p class="ring-sub mono">Сдвинулись с точки</p>
           </div>
         </div>
 
-        <button id="s6-capacity-pill" class="s6-capacity-pill mono" type="button" data-interactive="true" data-jump="5">
+        <button id="s7-capacity-pill" class="s6-capacity-pill s7-capacity-pill mono" type="button" data-interactive="true" data-jump="6">
           <span class="status-dot"></span>
           <span>Готовность сервера — <strong class="accent">60%</strong></span>
         </button>
       </div>
     </section>
 
-    <!-- SCENE 7: ФИНАЛ -->
-    <section id="scene-7" class="scene" data-scene="7">
-      <div class="s7-wrap">
+    <!-- SCENE 8: ФИНАЛ -->
+    <section id="scene-8" class="scene" data-scene="8">
+      <div class="s7-wrap s8-wrap">
         <div class="mask-clip">
-          <h2 id="s7-title" class="s7-title mask-inner">
+          <h2 id="s8-title" class="s7-title s8-title mask-inner">
             ANTAGON: REBORN
           </h2>
         </div>
-        <p id="s7-sub" class="s7-sub mono">19 декабря</p>
-        <button id="s7-restart" class="s7-dot-btn" type="button" aria-label="Повторить презентацию" data-interactive="true">
+        <p id="s8-sub" class="s7-sub s8-sub mono">19 декабря</p>
+        <button id="s8-restart" class="s7-dot-btn s8-dot-btn" type="button" aria-label="Повторить презентацию" data-interactive="true">
           <span class="s7-dot"></span>
         </button>
       </div>
@@ -2356,7 +3000,7 @@
     <div class="tracker-header">
       <h2 class="tracker-title">re: antagon</h2>
       <div class="tracker-header-right">
-        <span id="tracker-fraction" class="tracker-fraction mono">1 из 6</span>
+        <span id="tracker-fraction" class="tracker-fraction mono">1 из 7</span>
         <button id="btn-collapse" class="tracker-collapse-btn" type="button" title="Свернуть трекер (T)" aria-label="Свернуть трекер">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
@@ -2402,6 +3046,16 @@
 
       <button type="button" class="telemetry-item" data-jump="4">
         <div class="telemetry-head mono">
+          <span class="telemetry-name">Кошмары</span>
+          <span class="telemetry-val accent">Лор (???)</span>
+        </div>
+        <div class="telemetry-track">
+          <div class="telemetry-fill" style="width: 100%; background: linear-gradient(90deg, rgba(255,194,111,0.4), var(--accent));"></div>
+        </div>
+      </button>
+
+      <button type="button" class="telemetry-item" data-jump="5">
+        <div class="telemetry-head mono">
           <span class="telemetry-name">Медиа</span>
           <span class="telemetry-val">44%</span>
         </div>
@@ -2410,7 +3064,7 @@
         </div>
       </button>
 
-      <button type="button" class="telemetry-item" data-jump="5">
+      <button type="button" class="telemetry-item" data-jump="6">
         <div class="telemetry-head mono">
           <span class="telemetry-name">Готовность сервера</span>
           <span class="telemetry-val">60%</span>
@@ -2471,14 +3125,15 @@
     (function () {
       'use strict';
 
-      /* 6 Tracker Phases mapped 1-to-1 with Scenes 2..7 */
+      /* 7 Tracker Phases mapped 1-to-1 with Scenes 2..8 */
       const PHASES = [
         { id: 1, scene: 2, title: 'Мир', desc: 'Генерация 5.5k, готовность 77%, острова (???)' },
         { id: 2, scene: 3, title: 'Кастомный контент', desc: 'Переход на 26.3 • Техадмины • Готовность 68%' },
-        { id: 3, scene: 4, title: 'Медиа', desc: 'Сдвинулись с мёртвой точки. Готовность 44%' },
-        { id: 4, scene: 5, title: 'Что вас ждёт', desc: 'Анонсы, команда и готовность сервера 60%' },
-        { id: 5, scene: 6, title: 'Сводка', desc: 'Общая готовность всех направлений' },
-        { id: 6, scene: 7, title: '19 декабря', desc: 'Финальный отсчёт до старта сезона' }
+        { id: 3, scene: 4, title: 'Кошмары', desc: 'новые "сущности" • Сущность глубин' },
+        { id: 4, scene: 5, title: 'Медиа', desc: 'Сдвинулись с мёртвой точки. Готовность 44%' },
+        { id: 5, scene: 6, title: 'Что вас ждёт', desc: 'Анонсы, команда и готовность сервера 60%' },
+        { id: 6, scene: 7, title: 'Сводка', desc: 'Общая готовность всех направлений' },
+        { id: 7, scene: 8, title: '19 декабря', desc: 'Финальный отсчёт до старта сезона' }
       ];
 
       /* Comfortable video-recording autoplay pacing (ms) */
@@ -2486,10 +3141,11 @@
         1: 3800,
         2: 8200,
         3: 4500,
-        4: 4500,
+        4: 6500,
         5: 4500,
         6: 4500,
-        7: 4000
+        7: 4500,
+        8: 4000
       };
 
       const CIRCUMFERENCE = 282.743;
@@ -2497,7 +3153,7 @@
       /* Application State */
       const state = {
         currentScene: 0,
-        totalScenes: 7,
+        totalScenes: 8,
         autoPlay: true,
         initialAutoRun: true,
         controlsHidden: false,
@@ -2556,51 +3212,58 @@
         s3Bar: document.getElementById('s3-bar'),
         s3ServerStatus: document.getElementById('s3-server-status'),
 
-        // Scene 4
+        // Scene 4 (Nightmare Entity)
+        s4Nightmare: document.getElementById('s4-nightmare'),
         s4Kicker: document.getElementById('s4-kicker'),
         s4Title: document.getElementById('s4-title'),
         s4Sub: document.getElementById('s4-sub'),
-        s4Prog: document.getElementById('s4-prog'),
-        s4Counter: document.getElementById('s4-counter'),
-        s4Bar: document.getElementById('s4-bar'),
+        s4Viewport: document.getElementById('s4-viewport'),
 
-        // Scene 5
+        // Scene 5 (Media)
         s5Kicker: document.getElementById('s5-kicker'),
         s5Title: document.getElementById('s5-title'),
-        s5Cards: [
-          document.getElementById('s5-c1'),
-          document.getElementById('s5-c2'),
-          document.getElementById('s5-c3'),
-          document.getElementById('s5-c4')
-        ],
-        s5FillCard: document.getElementById('s5-fill-card'),
-        s5FillCounter: document.getElementById('s5-fill-counter'),
-        s5FillBar: document.getElementById('s5-fill-bar'),
+        s5Sub: document.getElementById('s5-sub'),
+        s5Prog: document.getElementById('s5-prog'),
+        s5Counter: document.getElementById('s5-counter'),
+        s5Bar: document.getElementById('s5-bar'),
 
-        // Scene 6
+        // Scene 6 (Cards)
         s6Kicker: document.getElementById('s6-kicker'),
         s6Title: document.getElementById('s6-title'),
         s6Cards: [
-          document.getElementById('s6-card-1'),
-          document.getElementById('s6-card-2'),
-          document.getElementById('s6-card-3')
+          document.getElementById('s6-c1'),
+          document.getElementById('s6-c2'),
+          document.getElementById('s6-c3'),
+          document.getElementById('s6-c4')
         ],
-        s6Rings: [
-          document.getElementById('s6-ring-1'),
-          document.getElementById('s6-ring-2'),
-          document.getElementById('s6-ring-3')
-        ],
-        s6Vals: [
-          document.getElementById('s6-val-1'),
-          document.getElementById('s6-val-2'),
-          document.getElementById('s6-val-3')
-        ],
-        s6CapacityPill: document.getElementById('s6-capacity-pill'),
+        s6FillCard: document.getElementById('s6-fill-card'),
+        s6FillCounter: document.getElementById('s6-fill-counter'),
+        s6FillBar: document.getElementById('s6-fill-bar'),
 
-        // Scene 7
+        // Scene 7 (Rings)
+        s7Kicker: document.getElementById('s7-kicker'),
         s7Title: document.getElementById('s7-title'),
-        s7Sub: document.getElementById('s7-sub'),
-        s7Restart: document.getElementById('s7-restart'),
+        s7Cards: [
+          document.getElementById('s7-card-1'),
+          document.getElementById('s7-card-2'),
+          document.getElementById('s7-card-3')
+        ],
+        s7Rings: [
+          document.getElementById('s7-ring-1'),
+          document.getElementById('s7-ring-2'),
+          document.getElementById('s7-ring-3')
+        ],
+        s7Vals: [
+          document.getElementById('s7-val-1'),
+          document.getElementById('s7-val-2'),
+          document.getElementById('s7-val-3')
+        ],
+        s7CapacityPill: document.getElementById('s7-capacity-pill'),
+
+        // Scene 8 (Final)
+        s8Title: document.getElementById('s8-title'),
+        s8Sub: document.getElementById('s8-sub'),
+        s8Restart: document.getElementById('s8-restart'),
 
         // FX Layer
         fxRadial: document.getElementById('fx-radial'),
@@ -2715,7 +3378,7 @@
           btn.type = 'button';
           btn.className = 'step-node';
           btn.dataset.phase = String(phase.id);
-          btn.title = `${phase.id} из 6: ${phase.title}`;
+          btn.title = `${phase.id} из ${PHASES.length}: ${phase.title}`;
           btn.setAttribute('aria-label', `Фаза ${phase.id}: ${phase.title}`);
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -2730,7 +3393,7 @@
         if (!phase) return;
 
         state.activePhaseId = phaseId;
-        dom.trackerFraction.textContent = `${phaseId} из 6`;
+        dom.trackerFraction.textContent = `${phaseId} из ${PHASES.length}`;
 
         const pct = ((phaseId - 1) / (PHASES.length - 1)) * 100;
         dom.stepperFill.style.width = pct === 0 ? '0%' : `calc(${pct}% - 12px)`;
@@ -2772,10 +3435,11 @@
         document.body.classList.toggle('tracker-visible', shouldShow);
         dom.trackerPanel.classList.toggle('hidden', !shouldShow);
         dom.trackerReopen.classList.toggle('visible', !isIntro && state.trackerCollapsed);
-        dom.trackerPanel.classList.toggle('highlight-ring', sceneNum === 6);
+        dom.trackerPanel.classList.toggle('highlight-ring', sceneNum === 7);
 
         if (!isIntro) {
-          const targetPhase = Math.min(6, Math.max(1, sceneNum - 1));
+          const phase = PHASES.find((p) => p.scene === sceneNum);
+          const targetPhase = phase ? phase.id : Math.min(PHASES.length, Math.max(1, sceneNum - 1));
           renderTrackerPhase(targetPhase, targetPhase !== state.activePhaseId);
         }
 
@@ -2866,44 +3530,51 @@
         dom.s3Counter.textContent = '0%';
         dom.s3ServerStatus.classList.remove('visible');
 
-        // Scene 4
+        // Scene 4 (Nightmare)
         dom.s4Kicker.classList.remove('revealed');
         dom.s4Title.classList.remove('revealed');
         dom.s4Sub.classList.remove('revealed');
-        dom.s4Prog.classList.remove('visible');
-        dom.s4Bar.style.transition = 'none';
-        dom.s4Bar.style.width = '0%';
-        dom.s4Counter.textContent = '0%';
+        dom.s4Nightmare.classList.remove('revealed');
+        document.querySelectorAll('#scene-4 .map-cross.open').forEach((c) => c.classList.remove('open'));
 
-        // Scene 5
+        // Scene 5 (Media)
         dom.s5Kicker.classList.remove('revealed');
         dom.s5Title.classList.remove('revealed');
-        dom.s5Cards.forEach((c) => {
+        dom.s5Sub.classList.remove('revealed');
+        dom.s5Prog.classList.remove('visible');
+        dom.s5Bar.style.transition = 'none';
+        dom.s5Bar.style.width = '0%';
+        dom.s5Counter.textContent = '0%';
+
+        // Scene 6 (Cards)
+        dom.s6Kicker.classList.remove('revealed');
+        dom.s6Title.classList.remove('revealed');
+        dom.s6Cards.forEach((c) => {
           c.classList.remove('visible', 'focused');
           c.style.transition = '';
           c.style.transform = '';
           c.style.opacity = '';
         });
-        dom.s5FillCard.classList.remove('visible');
-        dom.s5FillBar.style.transition = 'none';
-        dom.s5FillBar.style.width = '0%';
-        dom.s5FillCounter.textContent = '0%';
+        dom.s6FillCard.classList.remove('visible');
+        dom.s6FillBar.style.transition = 'none';
+        dom.s6FillBar.style.width = '0%';
+        dom.s6FillCounter.textContent = '0%';
 
-        // Scene 6
-        dom.s6Kicker.classList.remove('revealed');
-        dom.s6Title.classList.remove('revealed');
-        dom.s6Cards.forEach((c) => c.classList.remove('visible'));
-        dom.s6Rings.forEach((r) => {
+        // Scene 7 (Rings)
+        dom.s7Kicker.classList.remove('revealed');
+        dom.s7Title.classList.remove('revealed');
+        dom.s7Cards.forEach((c) => c.classList.remove('visible'));
+        dom.s7Rings.forEach((r) => {
           r.style.transition = 'none';
           r.style.strokeDashoffset = String(CIRCUMFERENCE);
         });
-        dom.s6Vals.forEach((v) => { v.textContent = '0%'; });
-        dom.s6CapacityPill.classList.remove('visible');
+        dom.s7Vals.forEach((v) => { v.textContent = '0%'; });
+        dom.s7CapacityPill.classList.remove('visible');
 
-        // Scene 7
-        dom.s7Title.classList.remove('revealed');
-        dom.s7Sub.classList.remove('visible');
-        dom.s7Restart.classList.remove('visible');
+        // Scene 8 (Final)
+        dom.s8Title.classList.remove('revealed');
+        dom.s8Sub.classList.remove('visible');
+        dom.s8Restart.classList.remove('visible');
       }
 
       /* ----------------------------------------------------------------------
@@ -2933,6 +3604,7 @@
         else if (sceneNum === 5) runScene5();
         else if (sceneNum === 6) runScene6();
         else if (sceneNum === 7) runScene7();
+        else if (sceneNum === 8) runScene8();
 
         if (state.autoPlay && sceneNum !== 1) {
           if (state.initialAutoRun && sceneNum === state.totalScenes) {
@@ -3029,67 +3701,77 @@
         }, 820);
       }
 
-      /* Scene 4: Медиа (44%) */
+      /* Scene 4: новые "сущности" (Сущность и колокол) */
       function runScene4() {
         addTimeout(() => dom.s4Kicker.classList.add('revealed'), 70);
-        addTimeout(() => dom.s4Title.classList.add('revealed'), 150);
+        addTimeout(() => dom.s4Title.classList.add('revealed'), 160);
         addTimeout(() => dom.s4Sub.classList.add('revealed'), 320);
         addTimeout(() => {
-          dom.s4Prog.classList.add('visible');
-          dom.s4Bar.style.transition = 'width 1.15s cubic-bezier(0.16, 1, 0.3, 1)';
-          void dom.s4Bar.offsetWidth;
-          dom.s4Bar.style.width = '44%';
-          animateCounter(dom.s4Counter, 44, 1150);
-        }, 520);
+          dom.s4Nightmare.classList.add('revealed');
+        }, 360);
       }
 
-      /* Scene 5: Что вас скоро ждёт (2x2 Grid + 60% Готовность сервера) */
+      /* Scene 5: Медиа (44%) */
       function runScene5() {
         addTimeout(() => dom.s5Kicker.classList.add('revealed'), 70);
         addTimeout(() => dom.s5Title.classList.add('revealed'), 150);
-        dom.s5Cards.forEach((card, i) => {
+        addTimeout(() => dom.s5Sub.classList.add('revealed'), 320);
+        addTimeout(() => {
+          dom.s5Prog.classList.add('visible');
+          dom.s5Bar.style.transition = 'width 1.15s cubic-bezier(0.16, 1, 0.3, 1)';
+          void dom.s5Bar.offsetWidth;
+          dom.s5Bar.style.width = '44%';
+          animateCounter(dom.s5Counter, 44, 1150);
+        }, 520);
+      }
+
+      /* Scene 6: Что вас скоро ждёт (2x2 Grid + 60% Готовность сервера) */
+      function runScene6() {
+        addTimeout(() => dom.s6Kicker.classList.add('revealed'), 70);
+        addTimeout(() => dom.s6Title.classList.add('revealed'), 150);
+        dom.s6Cards.forEach((card, i) => {
           addTimeout(() => card.classList.add('visible'), 240 + i * 115);
           addTimeout(() => {
-            dom.s5Cards.forEach((c) => c.classList.remove('focused'));
+            dom.s6Cards.forEach((c) => c.classList.remove('focused'));
             card.classList.add('focused');
           }, 1050 + i * 680);
         });
         addTimeout(() => {
-          dom.s5FillCard.classList.add('visible');
-          dom.s5FillBar.style.transition = 'width 1.15s cubic-bezier(0.16, 1, 0.3, 1)';
-          void dom.s5FillBar.offsetWidth;
-          dom.s5FillBar.style.width = '60%';
-          animateCounter(dom.s5FillCounter, 60, 1150);
+          dom.s6FillCard.classList.add('visible');
+          dom.s6FillBar.style.transition = 'width 1.15s cubic-bezier(0.16, 1, 0.3, 1)';
+          void dom.s6FillBar.offsetWidth;
+          dom.s6FillBar.style.width = '60%';
+          animateCounter(dom.s6FillCounter, 60, 1150);
         }, 680);
       }
 
-      /* Scene 6: Сводка готовности (77%, 68%, 44% + 60% Pill) */
-      function runScene6() {
+      /* Scene 7: Сводка готовности (77%, 68%, 44% + 60% Pill) */
+      function runScene7() {
         const targets = [77, 68, 44];
-        addTimeout(() => dom.s6Kicker.classList.add('revealed'), 70);
-        addTimeout(() => dom.s6Title.classList.add('revealed'), 150);
+        addTimeout(() => dom.s7Kicker.classList.add('revealed'), 70);
+        addTimeout(() => dom.s7Title.classList.add('revealed'), 150);
 
-        dom.s6Cards.forEach((card, i) => {
+        dom.s7Cards.forEach((card, i) => {
           addTimeout(() => {
             card.classList.add('visible');
-            const ring = dom.s6Rings[i];
+            const ring = dom.s7Rings[i];
             ring.style.transition = 'stroke-dashoffset 1.25s cubic-bezier(0.16, 1, 0.3, 1)';
             void ring.offsetWidth;
             ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - targets[i] / 100));
-            animateCounter(dom.s6Vals[i], targets[i], 1250);
+            animateCounter(dom.s7Vals[i], targets[i], 1250);
           }, 260 + i * 150);
         });
 
         addTimeout(() => {
-          dom.s6CapacityPill.classList.add('visible');
+          dom.s7CapacityPill.classList.add('visible');
         }, 760);
       }
 
-      /* Scene 7: Финал */
-      function runScene7() {
-        addTimeout(() => dom.s7Title.classList.add('revealed'), 140);
-        addTimeout(() => dom.s7Sub.classList.add('visible'), 780);
-        addTimeout(() => dom.s7Restart.classList.add('visible'), 1250);
+      /* Scene 8: Финал */
+      function runScene8() {
+        addTimeout(() => dom.s8Title.classList.add('revealed'), 140);
+        addTimeout(() => dom.s8Sub.classList.add('visible'), 780);
+        addTimeout(() => dom.s8Restart.classList.add('visible'), 1250);
       }
 
       /* ----------------------------------------------------------------------
@@ -3145,7 +3827,7 @@
           return;
         }
 
-        // 3 -> 4: Smooth horizontal morph into center amber dot
+        // 3 -> 4: Smooth horizontal morph into center amber dot (expanding into creature's eye)
         if (from === 3 && to === 4) {
           const sc3 = document.getElementById('scene-3');
           sc3.style.transition = 'opacity 0.2s ease';
@@ -3172,11 +3854,22 @@
           return;
         }
 
-        // 4 -> 5: Single dot splits into 4 guides for the 2x2 grid
+        // 4 -> 5: Clean transition into Media
         if (from === 4 && to === 5) {
           const sc4 = document.getElementById('scene-4');
-          sc4.style.transition = 'opacity 0.2s ease';
+          sc4.style.transition = 'opacity 0.22s ease';
           sc4.style.opacity = '0';
+          addTimeout(() => {
+            activateScene(5);
+          }, 220);
+          return;
+        }
+
+        // 5 -> 6: Single dot splits into 4 guides for the 2x2 grid
+        if (from === 5 && to === 6) {
+          const sc5 = document.getElementById('scene-5');
+          sc5.style.transition = 'opacity 0.2s ease';
+          sc5.style.opacity = '0';
 
           dom.fxDots.style.opacity = '1';
           const spreadX = Math.min(window.innerWidth * 0.13, 145);
@@ -3200,31 +3893,31 @@
                 d.style.backgroundColor = 'transparent';
                 d.style.opacity = '0';
               });
-              activateScene(5);
+              activateScene(6);
               addTimeout(resetFx, 340);
             }, 310);
           }, 110);
           return;
         }
 
-        // 5 -> 6: Cards and readiness bar collapse smoothly into 3 readiness rings
-        if (from === 5 && to === 6) {
-          const sc5 = document.getElementById('scene-5');
+        // 6 -> 7: Cards and readiness bar collapse smoothly into 3 readiness rings
+        if (from === 6 && to === 7) {
+          const sc6 = document.getElementById('scene-6');
           const spread = Math.min(window.innerWidth * 0.17, 210);
-          sc5.style.transition = 'opacity 0.28s ease';
-          sc5.style.opacity = '0';
-          dom.s5Cards.forEach((c) => {
+          sc6.style.transition = 'opacity 0.28s ease';
+          sc6.style.opacity = '0';
+          dom.s6Cards.forEach((c) => {
             c.style.transition = 'transform 0.3s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.26s ease';
             c.style.transform = 'scale(0.68)';
             c.style.opacity = '0';
           });
-          dom.s5FillCard.style.transition = 'transform 0.28s ease, opacity 0.24s ease';
-          dom.s5FillCard.style.transform = 'scale(0.92)';
-          dom.s5FillCard.style.opacity = '0';
+          dom.s6FillCard.style.transition = 'transform 0.28s ease, opacity 0.24s ease';
+          dom.s6FillCard.style.transform = 'scale(0.92)';
+          dom.s6FillCard.style.opacity = '0';
 
           dom.fxRings.style.opacity = '1';
           dom.fxRingList[0].style.transform = `translate(${-spread}px, 0px) scale(0.45)`;
-          dom.fxRingList[1].style.transform = 'translate(0px, 0px) scale(0.45)';
+          dom.fxRingList[1].style.transform = `translate(0px, 0px) scale(0.45)`;
           dom.fxRingList[2].style.transform = `translate(${spread}px, 0px) scale(0.45)`;
           void dom.fxRings.offsetWidth;
 
@@ -3236,10 +3929,10 @@
           });
 
           addTimeout(() => {
-            dom.s5FillCard.style.transition = '';
-            dom.s5FillCard.style.transform = '';
-            dom.s5FillCard.style.opacity = '';
-            activateScene(6);
+            dom.s6FillCard.style.transition = '';
+            dom.s6FillCard.style.transform = '';
+            dom.s6FillCard.style.opacity = '';
+            activateScene(7);
             dom.fxRingList.forEach((r) => {
               r.style.transition = 'opacity 0.28s ease';
               r.style.opacity = '0';
@@ -3249,12 +3942,12 @@
           return;
         }
 
-        // 6 -> 7: Expanding luminous ring transition
-        if (from === 6 && to === 7) {
-          const sc6 = document.getElementById('scene-6');
-          sc6.style.transition = 'opacity 0.32s ease, transform 0.38s cubic-bezier(0.76, 0, 0.24, 1)';
-          sc6.style.opacity = '0';
-          sc6.style.transform = 'scale(0.9)';
+        // 7 -> 8: Expanding luminous ring transition
+        if (from === 7 && to === 8) {
+          const sc7 = document.getElementById('scene-7');
+          sc7.style.transition = 'opacity 0.32s ease, transform 0.38s cubic-bezier(0.76, 0, 0.24, 1)';
+          sc7.style.opacity = '0';
+          sc7.style.transform = 'scale(0.9)';
 
           dom.fxPulseRing.style.opacity = '0.95';
           dom.fxPulseRing.style.transform = 'scale(0.4)';
@@ -3265,7 +3958,7 @@
           dom.fxPulseRing.style.opacity = '0';
 
           addTimeout(() => {
-            activateScene(7);
+            activateScene(8);
             addTimeout(resetFx, 340);
           }, 320);
           return;
@@ -3335,7 +4028,7 @@
       dom.btnAuto.addEventListener('click', (e) => { e.stopPropagation(); setAutoPlay(!state.autoPlay); });
       dom.btnCollapse.addEventListener('click', (e) => { e.stopPropagation(); setTrackerCollapsed(true); });
       dom.trackerReopen.addEventListener('click', (e) => { e.stopPropagation(); setTrackerCollapsed(false); });
-      dom.s7Restart.addEventListener('click', (e) => { e.stopPropagation(); goToScene(1); });
+      dom.s8Restart.addEventListener('click', (e) => { e.stopPropagation(); goToScene(1); });
 
       document.querySelectorAll('[data-jump]').forEach((el) => {
         el.addEventListener('click', (e) => {
@@ -3367,7 +4060,7 @@
         } else if (key === 't' || key === 'е') {
           e.preventDefault();
           setTrackerCollapsed(!state.trackerCollapsed);
-        } else if (e.key >= '1' && e.key <= '7') {
+        } else if (e.key >= '1' && e.key <= '8') {
           goToScene(Number(e.key));
         }
       });
